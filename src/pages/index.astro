@@ -1,0 +1,590 @@
+---
+import Base from '../layouts/Base.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import LowPoly from '../components/LowPoly.astro';
+import EmberField from '../components/EmberField.astro';
+
+/**
+ * RESUME: drop a PDF into public/ and set its path here, e.g. '/Krystian-Garcia-Resume.pdf'.
+ * While this is null, every resume button stays hidden.
+ */
+const resumeUrl: string | null = null;
+
+const stats = [
+  { value: '3.5 yrs', label: 'U.S. Army Military Police' },
+  { value: '2–3 hrs', label: 'admin work automated away each week' },
+  { value: '800+ hrs', label: 'full-stack Java bootcamp' },
+];
+
+const experience = [
+  {
+    role: 'Inventory Specialist',
+    org: 'EchoStar / DISH',
+    period: 'Feb 2026 – Present',
+    icon: { src: '/lowpoly/scanner-box.webp', w: 640, h: 462 },
+    points: [
+      'Own serialized inventory for a field-service unit supporting 14 technicians and an 8-vehicle mobile fleet across hundreds of SKUs.',
+      'Built Google Apps Script automations that replaced manual audit tracking, eliminating 2–3 hours of admin work per week.',
+      'Keep systems of record in sync across Oracle, SCALE (WMS), Excel, and Google Sheets with daily reconciliation.',
+    ],
+  },
+  {
+    role: 'Data Center Security Officer',
+    org: 'Inter-Con Security',
+    period: 'Jun 2023 – Apr 2025',
+    icon: { src: '/lowpoly/cctv-camera.webp', w: 640, h: 492 },
+    points: [
+      'Protected critical infrastructure across a data-center campus, monitoring CCTV, badge readers, and alarm panels.',
+      'Coordinated with IT and facilities teams to resolve security incidents in real time.',
+      'Trained and mentored new hires on SOPs, emergency protocols, and reporting standards.',
+    ],
+  },
+  {
+    role: 'Military Police (31B), U.S. Army',
+    org: 'Fort Bragg, NC',
+    period: 'Mar 2019 – Oct 2022',
+    icon: { src: '/lowpoly/mp-helmet.webp', w: 640, h: 593 },
+    points: [
+      'Led and supervised 30+ soldiers in high-pressure environments, delegating tasks and driving goal attainment.',
+      'Managed accountability of $15M+ in weapons, vehicles, and tactical gear with 100% operational readiness.',
+      'Maintained digital records for 200+ service members with zero documentation errors.',
+    ],
+  },
+];
+
+const education = [
+  { school: 'Western Governors University', detail: 'B.S. Computer Science · in progress' },
+  { school: 'Tech Elevator', detail: 'Full-Stack Java Bootcamp · 800+ hours · 2023' },
+  { school: 'University of Maryland Global Campus', detail: 'A.A. General Studies · 2021' },
+];
+
+const skillGroups = [
+  { name: 'Languages', items: ['Python', 'Java', 'JavaScript', 'SQL', 'HTML/CSS', 'Google Apps Script'] },
+  { name: 'Frameworks & Libraries', items: ['Spring Boot', 'Vue.js', 'pandas', 'NumPy', 'asyncio', 'JDBC'] },
+  { name: 'AI & Automation', items: ['AI coding agents (Claude Code, Codex)', 'Local LLMs', 'Prompt & spec design', 'GitHub Actions CI', 'Workflow automation'] },
+  { name: 'Data & Systems', items: ['PostgreSQL', 'Oracle', 'Excel (advanced)', 'REST APIs', 'E/R modeling'] },
+  { name: 'Tools & Platforms', items: ['Git / GitHub', 'Linux (Ubuntu)', 'Docker', 'Jupyter', 'Unreal Engine 5', 'JUnit'] },
+  { name: 'Practices', items: ['Agile', 'ITIL 4 Foundation', 'Test-driven checks', 'Documentation & SOPs'] },
+];
+
+type Status = 'building' | 'shipped';
+const projects: { title: string; status: Status; statusLabel: string; blurb: string; stack: string[]; note: string; image: { src: string; w: number; h: number } }[] = [
+  {
+    title: 'Alloy',
+    image: { src: '/lowpoly/alloy-ingots.webp', w: 640, h: 493 },
+    status: 'building',
+    statusLabel: 'In development · alpha',
+    blurb:
+      'A local-first build tracker for AI-assisted development. Alloy keeps a developer and their AI agents, including local models, on the same page by recording decisions, approvals, checks, and progress for every project.',
+    stack: ['Python', 'CLI', 'AI agents', 'GitHub Actions'],
+    note: 'Private alpha · write-up coming',
+  },
+  {
+    title: 'Dungeon Crawler',
+    image: { src: '/lowpoly/dungeon-door.webp', w: 640, h: 562 },
+    status: 'building',
+    statusLabel: 'In development',
+    blurb:
+      'A third-person dungeon crawler I am building solo in Unreal Engine 5. Core enemy and floor systems are in place; current work is locking down combat structure and scope.',
+    stack: ['Unreal Engine 5', 'Game design', 'Solo dev'],
+    note: 'Devlog coming',
+  },
+  {
+    title: 'Inventory Audit Automation',
+    image: { src: '/lowpoly/clipboard-check.webp', w: 493, h: 640 },
+    status: 'shipped',
+    statusLabel: 'Shipped · in daily use',
+    blurb:
+      'Google Apps Script tools that replaced manual audit tracking for a field-service inventory team, cutting 2–3 hours of admin work every week.',
+    stack: ['Google Apps Script', 'Google Sheets', 'Process design'],
+    note: 'Built on the job at EchoStar / DISH',
+  },
+];
+---
+
+<Base title="Krystian Garcia — Software Developer">
+  <JourneyMap />
+
+  <!-- Desktop only: one scout drone that flies down the page and lands at Contact -->
+  <div id="travel-drone" class="travel-drone" aria-hidden="true">
+    <div class="travel-drone-tilt">
+      <img src="/lowpoly/scout-drone.webp" alt="" width="900" height="363" decoding="async" />
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-16 xl:pt-0">
+    <div class="vignette pointer-events-none absolute inset-0"></div>
+    <EmberField count={14} />
+    <!-- Cloud layer: bigger + more opaque = closer; faster parallax on the near ones -->
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.12" class="left-[16%] top-[5%] hidden w-60 opacity-35 md:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.06" floatDelay={-6} class="left-[46%] top-[1%] hidden w-36 opacity-20 md:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.08" floatDelay={-2} class="right-[17%] top-[36%] hidden w-28 opacity-20 lg:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.1" floatDelay={-7} class="left-[2%] top-[38%] hidden w-44 opacity-25 md:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.3" floatDelay={-3} class="bottom-[10%] left-[9%] hidden w-56 opacity-30 md:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.25" floatDelay={-4} class="bottom-[16%] right-[11%] hidden w-44 opacity-25 md:block" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.18" floatDelay={-5} class="bottom-[22%] left-[25%] hidden w-24 opacity-15 xl:block" />
+    <!-- Phones: a lighter version of the same sky -->
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.12" class="-left-[8%] top-[9%] w-36 opacity-30 md:hidden" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.08" floatDelay={-5} class="-right-[6%] top-[30%] w-24 opacity-20 md:hidden" />
+    <LowPoly src="/lowpoly/cloud.webp" alt="" width={900} height={539} motion="float" parallax="0.2" floatDelay={-3} class="bottom-[9%] left-[4%] w-32 opacity-25 md:hidden" />
+    <!-- Scenery (high altitude): a hot-air balloon drifting far off -->
+    <LowPoly src="/lowpoly/hot-air-balloon.webp" alt="" width={274} height={420} motion="float" parallax="0.22" floatDelay={-2} class="drift-slow right-[7%] top-[23%] w-9 opacity-45 md:right-[26%] md:top-[15%] md:w-14 md:opacity-50" />
+    <LowPoly src="/lowpoly/hot-air-balloon.webp" alt="" width={274} height={420} motion="float" parallax="0.1" floatDelay={-7} class="drift hidden left-[17%] top-[60%] w-9 opacity-[0.38] md:block" />
+    <LowPoly src="/lowpoly/scout-drone.webp" alt="" width={900} height={363} motion="sway" parallax="0.35" eager class="desk-hide right-[5%] top-[11%] w-40 md:right-[8%] md:w-64" />
+
+    <div class="relative z-10 max-w-4xl text-center">
+      <p class="reveal mb-5 font-display text-xs tracking-[0.25em] text-ember uppercase sm:text-xs md:text-sm md:tracking-[0.3em]">Software Developer<span class="hidden sm:inline"> · Automation · AI Tooling</span></p>
+      <h1 class="reveal font-display text-5xl leading-[1.05] font-bold md:text-8xl" data-delay="1">
+        Krystian Garcia
+      </h1>
+      <p class="reveal mx-auto mt-6 max-w-2xl text-lg text-haze md:text-xl" data-delay="2">
+        I build software that takes manual work off people's plates, from inventory automations my team uses every day to local-first tools for AI-assisted development. Army veteran and Computer Science student at WGU.
+      </p>
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" data-delay="3">
+        <a href="#projects" class="rounded-md bg-ember px-6 py-3 font-display font-semibold text-paper transition hover:bg-ember-dim">See my work</a>
+        <a href="#contact" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold text-ink transition hover:border-ember hover:text-ember">Get in touch</a>
+        {resumeUrl && (
+          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold text-ink transition hover:border-ember hover:text-ember">Résumé (PDF)</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative isolate overflow-hidden px-6 py-28 md:py-36">
+    <div class="mx-auto max-w-3xl">
+      <div class="flex items-center gap-5 md:gap-7">
+        <div class="icon-tile reveal" aria-hidden="true">
+          <img src="/lowpoly/compass.webp" alt="" width="640" height="602" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">01 — About</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">Operator's discipline. Engineer's toolkit.</h2>
+        </div>
+      </div>
+      <div class="reveal mt-8 space-y-5 text-lg leading-relaxed text-haze" data-delay="2">
+        <p>
+          I write software for the problems I see firsthand. At EchoStar / DISH I run serialized inventory for a field-service team of 14 technicians and an 8-vehicle fleet, and I built the Google Apps Script automations that replaced our manual audit tracking.
+        </p>
+        <p>
+          Before that, I served as Military Police in the U.S. Army and then secured an enterprise data center. Both are places where accuracy gets audited and a sloppy process has real cost. I bring that same standard to code: clear records, tested changes, nothing left to guesswork.
+        </p>
+        <p>
+          Now I'm earning a B.S. in Computer Science at WGU and building my own tools, including a local-first tracker for AI coding agents and a game in Unreal Engine 5.
+        </p>
+      </div>
+
+      <dl class="reveal mt-12 grid gap-4 sm:grid-cols-3" data-delay="3">
+        {stats.map((s) => (
+          <div class="rounded-xl border border-line bg-card px-5 py-4">
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="font-display text-2xl font-bold text-ink">{s.value}</dd>
+            <dd class="mt-1 text-sm text-haze">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="relative isolate overflow-hidden bg-dune px-6 py-28 md:py-36">
+    <!-- Scenery: three birds, scattered at different sizes/distances (one heading the other way) -->
+    <LowPoly src="/lowpoly/bird-1.webp" alt="" width={300} height={271} motion="float" parallax="0.5" floatDelay={-1} class="drift -z-10 right-[10%] top-5 w-9 opacity-40 md:right-[24%] md:top-[3%] md:w-14 md:opacity-45" />
+    <LowPoly src="/lowpoly/bird-2.webp" alt="" width={300} height={299} motion="float" parallax="0.35" floatDelay={-5} class="drift-slow -z-10 right-[38%] top-12 w-6 opacity-30 md:right-[37%] md:top-[8%] md:w-9 md:opacity-30" />
+    <LowPoly src="/lowpoly/bird-3.webp" alt="" width={295} height={300} motion="float" parallax="0.6" floatDelay={-3} class="drift -z-10 right-[4%] top-[9%] hidden w-11 opacity-35 [scale:-1_1] md:block" />
+    <!-- Scenery (mid altitude): mountains rising on the horizon -->
+    <LowPoly src="/lowpoly/mountain-ridge.webp" alt="" width={1400} height={546} motion="static" parallax="0.12" class="-z-10 bottom-[-6%] left-[-40%] w-[180%] opacity-[0.12] md:left-[10%] md:w-[95%] md:opacity-[0.16]" />
+    <div class="mx-auto max-w-4xl">
+      <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">02 — Experience</p>
+      <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">Where I've built the habits.</h2>
+
+      <div class="mt-14 space-y-12 border-l border-line pl-10 md:pl-16">
+        {experience.map((job) => (
+          <article class="reveal relative">
+            <div class="icon-tile timeline-tile" aria-hidden="true">
+              <img src={job.icon.src} alt="" width={job.icon.w} height={job.icon.h} loading="lazy" decoding="async" />
+            </div>
+            <p class="pt-1 font-display text-sm text-haze md:pt-2">{job.period}</p>
+            <h3 class="mt-1 font-display text-xl font-semibold md:text-2xl">
+              {job.role} <span class="text-ember">·</span> <span class="text-haze">{job.org}</span>
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-haze">
+              {job.points.map((p) => (
+                <li class="flex gap-3"><span class="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-ember"></span><span>{p}</span></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+
+        <div class="reveal relative pt-2">
+          <div class="icon-tile timeline-tile" aria-hidden="true">
+            <img src="/lowpoly/grad-cap.webp" alt="" width="640" height="344" loading="lazy" decoding="async" />
+          </div>
+          <p class="pt-3 font-display text-sm tracking-[0.3em] text-tide uppercase md:pt-5">Education</p>
+        </div>
+        {education.map((ed) => (
+          <article class="reveal relative !mt-6">
+            <span class="absolute -left-[2.9rem] top-1.5 h-3 w-3 rounded-full border-2 border-tide bg-paper md:-left-[4.4rem]"></span>
+            <h3 class="font-display text-lg font-semibold">{ed.school}</h3>
+            <p class="text-haze">{ed.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="relative isolate overflow-hidden px-6 py-28 md:py-36">
+    <div class="mx-auto max-w-5xl">
+      <div class="flex items-center gap-5 md:gap-7">
+        <div class="icon-tile reveal" aria-hidden="true">
+          <img src="/lowpoly/laptop-code.webp" alt="" width="640" height="515" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">03 — Skills</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">The toolkit.</h2>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, i) => (
+          <div class="reveal rounded-xl border border-line bg-card p-6 transition-colors hover:border-ember/50" data-delay={(i % 3) + 1}>
+            <h3 class="font-display text-base font-semibold text-ember">{group.name}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-md border border-line bg-dune px-2.5 py-1 text-sm text-ink">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="relative isolate overflow-hidden bg-dune px-6 pb-44 pt-28 md:pb-64 md:pt-36">
+    <!-- Scenery (low altitude): rolling hills rising behind the projects -->
+    <div class="pointer-events-none absolute bottom-0 left-[-35%] -z-10 w-[170%] opacity-60 md:inset-x-0 md:mx-auto md:w-full md:max-w-[2400px] md:opacity-70" data-parallax="0.06" aria-hidden="true">
+      <!-- 1600px for phones/small screens, 3200px (from the 4x upscale) for large and high-DPI monitors -->
+      <img
+        src="/lowpoly/rolling-hills-1600.webp"
+        srcset="/lowpoly/rolling-hills-1600.webp 1600w, /lowpoly/rolling-hills-3200.webp 3200w"
+        sizes="(min-width: 768px) min(100vw, 2400px), 170vw"
+        alt="" width="3200" height="933" loading="lazy" decoding="async" class="block h-auto w-full" />
+    </div>
+    <div class="mx-auto max-w-5xl">
+      <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">04 — Projects</p>
+      <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">What I'm building.</h2>
+      <p class="reveal mt-4 max-w-xl text-haze" data-delay="2">Two active builds and one tool already in production. Full write-ups with screenshots and code land here as each one hits a milestone.</p>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {projects.map((p, i) => (
+          <article class="reveal group flex flex-col rounded-xl border border-line bg-card p-7 transition-all hover:-translate-y-1 hover:border-ember/60 hover:shadow-[0_12px_30px_-12px_rgba(33,42,56,0.18)]" data-delay={i + 1}>
+            <div class="-mx-7 -mt-7 mb-6 flex h-40 items-center justify-center rounded-t-xl border-b border-line bg-dune/60">
+              <img src={p.image.src} alt="" width={p.image.w} height={p.image.h} loading="lazy" decoding="async" class="h-28 w-auto transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105" />
+            </div>
+            <span
+              class:list={[
+                'inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                p.status === 'building' ? 'bg-ember/10 text-ember-dim' : 'bg-tide/10 text-tide',
+              ]}
+            >
+              <span class:list={['h-1.5 w-1.5 rounded-full', p.status === 'building' ? 'animate-pulse bg-ember' : 'bg-tide']}></span>
+              {p.statusLabel}
+            </span>
+            <h3 class="mt-5 font-display text-xl font-semibold">{p.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-haze">{p.blurb}</p>
+            <ul class="mt-6 flex flex-wrap gap-1.5">
+              {p.stack.map((s) => (
+                <li class="rounded border border-line bg-dune px-2 py-0.5 text-xs text-ink">{s}</li>
+              ))}
+            </ul>
+            <p class="mt-5 border-t border-line pt-4 text-xs text-haze">{p.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — the drone lands here -->
+  <section id="contact" class="relative isolate overflow-hidden px-6 pb-72 pt-28 md:pb-96">
+    <div class="vignette pointer-events-none absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-2xl text-center">
+      <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">05 — Contact</p>
+      <h2 class="reveal mt-3 font-display text-4xl font-bold md:text-6xl" data-delay="1">Let's build something.</h2>
+      <p class="reveal mx-auto mt-6 max-w-md text-lg text-haze" data-delay="2">
+        I'm looking for software development roles, especially in automation, internal tools, and AI tooling. The fastest way to reach me is email.
+      </p>
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" data-delay="3">
+        <a href="mailto:Krystian.Garcia@gmail.com" class="rounded-md bg-ember px-6 py-3 font-display font-semibold text-paper transition hover:bg-ember-dim">Krystian.Garcia@gmail.com</a>
+        <a href="https://github.com/KJG54" target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">GitHub</a>
+        <a href="https://linkedin.com/in/krystian-garcia" target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">LinkedIn</a>
+        {resumeUrl && (
+          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">Résumé</a>
+        )}
+      </div>
+    </div>
+
+    <!-- Landing zone: the drone sets down directly on the ground. .landing-spot is the exact box
+         the landed drone occupies; the desktop flight and the mobile drone both use it. -->
+    <div class="landing-zone pointer-events-none absolute bottom-28 left-1/2 aspect-[900/491] w-64 -translate-x-1/2 md:w-96" aria-hidden="true">
+      <img src="/lowpoly/grass-ground.webp" alt="" width="1400" height="291" loading="lazy" decoding="async" class="ground-patch absolute bottom-[-40%] left-1/2 w-[240%] max-w-none -translate-x-1/2" />
+      <div class="touch-shadow"></div>
+      <div class="landing-spot">
+        <img src="/lowpoly/scout-drone.webp" alt="" width="900" height="363" loading="lazy" decoding="async" class="landing-drone desk-hide block h-auto w-full" />
+      </div>
+    </div>
+
+    <p class="absolute inset-x-0 bottom-3 z-10 text-center text-xs text-haze/70">© {new Date().getFullYear()} Krystian Garcia · Built with Astro &amp; GSAP</p>
+  </section>
+
+  <!-- Scroll animations: reveals + parallax fragments -->
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+    import Lenis from 'lenis';
+    import 'lenis/dist/lenis.css';
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+    // Smooth scrolling: turns notchy mouse-wheel jumps into one continuous glide, so every
+    // scroll-linked effect (parallax, the drone) moves fluidly. Touch keeps native scrolling,
+    // and Lenis switches smoothing off by itself for prefers-reduced-motion.
+    const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Reveal-on-scroll via IntersectionObserver (works even if GSAP fails)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const delay = Number(el.dataset.delay || 0) * 120;
+            setTimeout(() => el.classList.add('is-visible'), prefersReduced ? 0 : delay);
+            io.unobserve(el);
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    if (!prefersReduced) {
+      // Parallax layers
+      document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        const speed = Number(el.dataset.parallax) || 0.3;
+        gsap.to(el, {
+          yPercent: -80 * speed,
+          ease: 'none',
+          scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+
+      const mm = gsap.matchMedia();
+
+      // Phones/tablets: the static drone descends onto the pad as Contact scrolls in
+      mm.add('(max-width: 1279px)', () => {
+        const drone = document.querySelector<HTMLElement>('.landing-drone');
+        const shadow = document.querySelector<HTMLElement>('.touch-shadow');
+        if (!drone) return;
+        const st = { trigger: '#contact', start: 'top 85%', end: 'bottom bottom', scrub: 0.6 };
+        gsap.fromTo(drone, { yPercent: -420, rotate: -6 }, { yPercent: 0, rotate: 0, ease: 'power2.out', scrollTrigger: st });
+        if (shadow) gsap.fromTo(shadow, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, ease: 'power2.in', scrollTrigger: st });
+      });
+
+      // Desktop: one drone flies with the reader and lands on the ground at Contact.
+      //  1. A scroll-scrubbed timeline moves an invisible TARGET along curved paths.
+      //  2. Every frame, a spring pulls the drone toward that target. The spring is what makes it
+      //     feel like a drone: it accelerates, eases in and drifts instead of being glued to the scroll.
+      //  3. On top of that: a slow hover wander, a nudge from scroll speed (airflow), and banking
+      //     from its real sideways velocity. All of it fades out during the landing, and the spring
+      //     becomes over-damped there so the drone settles onto the pad without overshooting it.
+      mm.add('(min-width: 1280px)', () => {
+        const drone = document.getElementById('travel-drone');
+        const tilt = drone?.querySelector<HTMLElement>('.travel-drone-tilt');
+        const spot = document.querySelector<HTMLElement>('.landing-spot');
+        const shadow = document.querySelector<HTMLElement>('.touch-shadow');
+        if (!drone || !tilt || !spot) return;
+
+        // Where the drone hangs out while each section is on screen (fractions of the viewport)
+        const stops: Record<string, { x: number; y: number }> = {
+          // x >= 0: fraction of the viewport from the left; x < 0: centred in the right-hand gutter
+          hero: { x: 0.2, y: 0.1 },
+          about: { x: -1, y: 0.3 },
+          experience: { x: -1, y: 0.44 },
+          skills: { x: -1, y: 0.28 },
+          projects: { x: -1, y: 0.42 },
+        };
+
+        const target = { x: 0, y: 0, s: 1 };
+        const pos = { x: 0, y: 0, s: 1 };
+        const vel = { x: 0, y: 0, s: 0 };
+        let roll = 0;
+        let push = 0;
+        let landFrom = 0.9; // scroll progress where the final approach begins
+        let bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0 }; // keep the whole drone on screen
+        let placed = false;
+        let tl: gsap.core.Timeline | undefined;
+
+        const build = () => {
+          tl?.scrollTrigger?.kill();
+          tl?.kill();
+          const vw = innerWidth;
+          const vh = innerHeight;
+          const max = document.documentElement.scrollHeight - vh;
+          const w = drone.offsetWidth;
+          const at = (id: string) => Math.min(1, Math.max(0, (document.getElementById(id)?.offsetTop ?? 0) / max));
+          // The right gutter = space beside the 1024px content column; the drone sits centred in it,
+          // so wander, banking and spring overshoot never push it off-screen
+          const gutter = (vw - 1024) / 2;
+          const lane = vw - gutter / 2 - w / 2;
+          const px = (p: { x: number; y: number }) => ({ x: p.x >= 0 ? p.x * vw : lane, y: p.y * vh });
+
+          // Landing spot: where the touchdown box sits on screen when the page is fully scrolled
+          const r = spot.getBoundingClientRect();
+          const scale = r.width / w;
+          const land = { x: r.left, y: r.top + (lenis.scroll || scrollY) - max };
+
+          // A mid-point that makes each hop arc: long crossings climb, short hops swing out a little
+          const arc = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+            Math.abs(b.x - a.x) > vw * 0.3
+              ? { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - vh * 0.1 }
+              : { x: (a.x + b.x) / 2 + Math.sign(vw / 2 - (a.x + b.x) / 2) * vw * 0.035, y: (a.y + b.y) / 2 }; // short hops swing toward the page
+
+          // Room left for banking (rotation widens the box) plus a small margin
+          const h = drone.offsetHeight;
+          bounds = { minX: 12, maxX: vw - w * 1.08 - 12, minY: 12, maxY: vh - h * 1.4 - 12 };
+
+          const ids = Object.keys(stops);
+          Object.assign(target, px(stops.hero), { s: 1 });
+
+          tl = gsap.timeline({
+            defaults: { ease: 'sine.inOut' },
+            // scrub: true = the target tracks the (already smoothed) scroll exactly; the spring adds the lag
+            scrollTrigger: { trigger: document.documentElement, start: 0, end: max, scrub: true },
+          });
+          tl.set({}, {}, 1); // timeline length = 1 = the whole scroll
+
+          ids.slice(1).forEach((id, i) => {
+            const a = px(stops[ids[i]]);
+            const b = px(stops[id]);
+            const t0 = at(ids[i]);
+            const span = Math.max(0.02, at(id) - t0);
+            tl!.to(target, { motionPath: { path: [arc(a, b), b], curviness: 1.1 }, duration: span * 0.8 }, t0 + span * 0.2);
+          });
+
+          // Final approach starts early in Projects so the landing isn't rushed into the last flick of the wheel:
+          // a gentle arc out over the page, a hover point just above the pad, then straight down.
+          const from = px(stops.projects);
+          const tLast = at('projects');
+          landFrom = tLast + (1 - tLast) * 0.08;
+          const d = 1 - landFrom;
+          const above = { x: land.x, y: land.y - vh * 0.08 };
+          tl.to(
+            target,
+            {
+              motionPath: { path: [{ x: (from.x + land.x) / 2, y: Math.min(from.y, above.y) - vh * 0.05 }, above], curviness: 1 },
+              duration: d * 0.72,
+              ease: 'sine.inOut',
+            },
+            landFrom
+          );
+          tl.to(target, { y: land.y, duration: d * 0.28, ease: 'sine.out' }, landFrom + d * 0.72);
+          tl.to(target, { s: scale, duration: d * 0.75, ease: 'sine.inOut' }, landFrom + d * 0.25);
+
+          tl.progress(tl.scrollTrigger!.progress); // sync target to the current scroll position
+          if (!placed) {
+            Object.assign(pos, target);
+            placed = true;
+          }
+        };
+
+        const smooth = (t: number) => t * t * (3 - 2 * t);
+
+        const tick = (time: number, deltaMs: number) => {
+          const dt = Math.min(deltaMs / 1000, 1 / 30);
+          if (!tl?.scrollTrigger || dt <= 0) return;
+
+          const p = tl.scrollTrigger.progress;
+          const settle = smooth(gsap.utils.clamp(0, 1, (p - landFrom) / (1 - landFrom)));
+          const life = 1 - settle; // 1 while flying, 0 once parked on the pad
+
+          // Hover wander: two out-of-phase sine pairs, so the motion never visibly repeats
+          const wx = (Math.sin(time * 0.63) * 7 + Math.sin(time * 1.37 + 2) * 3.5) * life;
+          const wy = (Math.sin(time * 0.81 + 1) * 6 + Math.sin(time * 1.93) * 2.5) * life;
+
+          // Airflow: scrolling quickly lifts the drone slightly against the scroll direction, then it eases back
+          const pushGoal = gsap.utils.clamp(-34, 34, -lenis.velocity * 1.3) * life;
+          push += (pushGoal - push) * (1 - Math.exp(-dt * 3.5));
+
+          // Spring toward the target: a little bouncy in flight, over-damped (no overshoot) while landing
+          const omega = 4.4 + settle * 2.6;
+          const zeta = 0.8 + settle * 0.3;
+          const goal = { x: target.x + wx, y: target.y + wy + push, s: target.s };
+          const steps = 2;
+          const h = dt / steps;
+          for (let k = 0; k < steps; k++) {
+            for (const axis of ['x', 'y', 's'] as const) {
+              const acc = omega * omega * (goal[axis] - pos[axis]) - 2 * zeta * omega * vel[axis];
+              vel[axis] += acc * h;
+              pos[axis] += vel[axis] * h;
+            }
+          }
+
+          // Soft walls: if momentum carries the drone toward a screen edge, it's caught and eased back
+          // (only in flight; the landing is over-damped and the pad is well inside the frame)
+          if (life > 0.5) {
+            if (pos.x > bounds.maxX) { pos.x = bounds.maxX + (pos.x - bounds.maxX) * 0.25; vel.x = Math.min(vel.x, 0) * 0.5; }
+            if (pos.x < bounds.minX) { pos.x = bounds.minX + (pos.x - bounds.minX) * 0.25; vel.x = Math.max(vel.x, 0) * 0.5; }
+            if (pos.y < bounds.minY) { pos.y = bounds.minY + (pos.y - bounds.minY) * 0.25; vel.y = Math.max(vel.y, 0) * 0.5; }
+            if (pos.y > bounds.maxY) { pos.y = bounds.maxY + (pos.y - bounds.maxY) * 0.25; vel.y = Math.min(vel.y, 0) * 0.5; }
+          }
+
+          // Bank into sideways motion, plus a faint idle wobble
+          const rollGoal = gsap.utils.clamp(-16, 16, vel.x * 0.028) + Math.sin(time * 1.1) * 1.3 * life;
+          roll += (rollGoal - roll) * (1 - Math.exp(-dt * 7));
+
+          drone.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) scale(${pos.s.toFixed(4)})`;
+          tilt.style.transform = `rotate(${roll.toFixed(2)}deg)`;
+          // Ground shadow fades in and tightens as the drone comes down
+          if (shadow) {
+            const k = settle * settle;
+            shadow.style.opacity = k.toFixed(3);
+            shadow.style.transform = `translateX(-50%) scale(${(0.55 + 0.45 * k).toFixed(3)})`;
+          }
+        };
+
+        build();
+        gsap.ticker.add(tick);
+
+        let t: number | undefined;
+        const rebuild = () => {
+          clearTimeout(t);
+          t = window.setTimeout(() => {
+            build();
+            ScrollTrigger.refresh();
+          }, 150);
+        };
+        addEventListener('resize', rebuild);
+        addEventListener('load', rebuild);
+        document.fonts?.ready.then(rebuild);
+
+        return () => {
+          removeEventListener('resize', rebuild);
+          removeEventListener('load', rebuild);
+          gsap.ticker.remove(tick);
+          tl?.scrollTrigger?.kill();
+          tl?.kill();
+          drone.style.transform = '';
+          tilt.style.transform = '';
+        };
+      });
+    }
+  </script>
+</Base>

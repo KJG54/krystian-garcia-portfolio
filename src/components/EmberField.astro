@@ -1,0 +1,32 @@
+---
+/**
+ * EmberField — ambient rising ember/dust particles, pure CSS (no JS).
+ * Drop inside any `relative overflow-hidden` section:
+ *   <EmberField count={16} />
+ * Deterministic LCG seed keeps markup stable across builds.
+ * Hidden entirely under prefers-reduced-motion (global.css).
+ */
+interface Props {
+  count?: number;
+  seed?: number;
+  class?: string;
+}
+const { count = 14, seed = 20261209, class: className = '' } = Astro.props;
+
+let s = seed >>> 0 || 1;
+const rand = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+
+const embers = Array.from({ length: count }, () => ({
+  x: (rand() * 96 + 2).toFixed(1),          // left %, kept off the very edges
+  size: (3 + rand() * 5).toFixed(1),        // px diameter
+  dur: (9 + rand() * 9).toFixed(1),         // s per rise cycle
+  delay: (-rand() * 18).toFixed(1),         // negative → field is mid-flow on load
+  drift: ((rand() - 0.5) * 60).toFixed(0), // px horizontal wander
+}));
+---
+
+<div class:list={['ember-field', className]} aria-hidden="true">
+  {embers.map((e) => (
+    <span style={`--x: ${e.x}%; --s: ${e.size}px; --d: ${e.dur}s; --delay: ${e.delay}s; --drift: ${e.drift}px`}></span>
+  ))}
+</div>

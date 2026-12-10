@@ -1,0 +1,464 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f7f4ec;
+  --color-card: #fdfcf8;
+  --color-dune: #efeae0;
+  --color-line: #ddd6c9;
+  --color-haze: #6e7583;
+  --color-ink: #212a38;
+  --color-ember: #d97f06;
+  --color-ember-dim: #b4690a;
+  --color-tide: #3e7c8f;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Smooth scrolling is handled by Lenis (see index.astro) */
+
+body {
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-paper);
+}
+
+/* Soft warm depth wash — no longer a dark vignette */
+.vignette {
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(217, 127, 6, 0.06) 0%, transparent 70%);
+}
+
+/* Color washes for hero (origin in the sky) and contact (landing) */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 18% 22%, rgba(217, 127, 6, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 85% 30%, rgba(62, 124, 143, 0.12), transparent 70%);
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 45% at 80% 75%, rgba(62, 124, 143, 0.1), transparent 70%),
+    radial-gradient(45% 40% at 20% 70%, rgba(217, 127, 6, 0.09), transparent 70%);
+}
+
+/* ---------- Altitude gauge (desktop ≥1280px) ---------- */
+.alt-gauge {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .alt-gauge {
+    display: block;
+    position: fixed;
+    z-index: 50;
+    left: clamp(14px, 1.4vw, 28px);
+    top: 50%;
+    transform: translateY(-50%);
+    height: clamp(320px, 60vh, 540px);
+    width: 170px;
+    font-family: var(--font-display);
+  }
+}
+.alt-end {
+  text-shadow: 0 0 3px var(--color-paper), 0 0 8px var(--color-paper);
+  position: absolute;
+  left: 30px;
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+  opacity: 0.7;
+}
+.alt-end-top { top: 0; }
+.alt-end-bottom { bottom: 0; }
+.alt-rail {
+  position: absolute;
+  left: 52px;
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: var(--color-line);
+}
+/* minor ticks, like an altimeter scale */
+.alt-ticks {
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(to bottom, var(--color-line) 0 1px, transparent 1px 12px);
+}
+.alt-fill {
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  background: linear-gradient(to bottom, var(--color-ember), var(--color-tide));
+}
+.alt-mark {
+  position: absolute;
+  left: -7px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+  transform: translateY(-50%);
+  text-decoration: none;
+}
+.alt-tick {
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-haze) 55%, transparent);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.alt-label {
+  /* faint paper halo keeps labels readable over the scenery (hills, mountains) */
+  text-shadow: 0 0 3px var(--color-paper), 0 0 8px var(--color-paper), 0 0 14px var(--color-paper);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-haze);
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.alt-mark:hover .alt-label { color: var(--color-ember); }
+.alt-mark:hover .alt-tick { background: var(--color-ember); }
+.alt-mark[data-active='true'] .alt-tick {
+  width: 21px;
+  background: var(--color-ember);
+}
+.alt-mark[data-active='true'] .alt-label {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+/* Narrower desktops: labels give way so they never sit on top of content.
+   1280–1359px: labels on hover only (over a paper backdrop) · 1360–1399px: current label only */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .alt-label {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  .alt-gauge:hover .alt-label {
+    opacity: 1;
+    transform: none;
+  }
+  .alt-gauge::before {
+    content: '';
+    position: absolute;
+    inset: -14px -18px -14px -14px;
+    border-radius: 14px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 14px 34px -16px rgba(33, 42, 56, 0.35);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .alt-gauge:hover::before {
+    opacity: 1;
+  }
+}
+@media (min-width: 1360px) and (max-width: 1399px) {
+  .alt-mark[data-active='true'] .alt-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the mini drone riding the gauge (left of the rail) */
+.alt-craft {
+  position: absolute;
+  top: 0;
+  left: -46px;
+  width: 34px;
+  margin-top: -9px;
+  will-change: transform;
+  pointer-events: none;
+}
+.alt-craft img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(33, 42, 56, 0.22));
+}
+.alt-readout {
+  display: block;
+  margin-top: 3px;
+  margin-left: -8px;
+  width: 50px;
+  text-align: center;
+  font: 500 8.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: var(--color-ember-dim);
+}
+.alt-readout b { font-weight: 700; }
+
+/* ---------- Top bar progress (below 1280px) ---------- */
+.nav-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+}
+.nav-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(to right, var(--color-ember), var(--color-tide));
+}
+.nav-drone {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 24px;
+  height: auto;
+  will-change: transform;
+  filter: drop-shadow(0 2px 2px rgba(33, 42, 56, 0.2));
+}
+
+/* Low-poly fragments: absolutely positioned decor. GSAP owns scroll parallax on the
+   outer span; CSS owns idle motion on the inner svg/img. Opacity is set per instance
+   via Tailwind classes (opacity-20 … opacity-70) so depth varies — no global default. */
+.fragment {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Idle float for props (GSAP owns scroll parallax on the outer element) */
+.fragment > svg,
+.fragment > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: fragment-float 9s ease-in-out infinite alternate;
+}
+
+/* Sway = stronger idle for characters / hero props (LowPoly motion="sway") */
+.fragment.sway-strong > svg,
+.fragment.sway-strong > img {
+  animation: lowpoly-sway 5.5s ease-in-out infinite alternate;
+}
+
+/* Static = grounded props that must not bob (e.g. landing pad) — LowPoly motion="static" */
+.fragment.no-idle > svg,
+.fragment.no-idle > img {
+  animation: none;
+}
+
+@keyframes fragment-float {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+@keyframes lowpoly-sway {
+  from { transform: translateY(0) rotate(-2.5deg); }
+  to { transform: translateY(-9px) rotate(3deg); }
+}
+
+/* Reveal-on-scroll defaults (JS adds .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ember-field {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ambient ember/dust particles — pure CSS, seeded in EmberField.astro */
+.ember-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember-field > span {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 40% 40%, rgba(217, 127, 6, 0.85), rgba(217, 127, 6, 0) 70%);
+  opacity: 0;
+  animation: ember-rise var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes ember-rise {
+  0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  8%   { opacity: 0.75; }
+  50%  { transform: translate(var(--drift), -45vh) scale(1); }
+  92%  { opacity: 0.3; }
+  100% { transform: translate(calc(var(--drift) * -0.6), -88vh) scale(0.7); opacity: 0; }
+}
+/* Travelling scout drone (desktop ≥1280px). GSAP moves the wrapper; CSS gives the idle sway.
+   Elements marked .desk-hide are the static stand-in drones used on smaller screens. */
+.travel-drone {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .travel-drone {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    /* As big as the side gutter allows (the space beside the 1024px content column, minus ~20px
+       each side for wobble and banking), up to 240px = 50% larger than before */
+    width: clamp(80px, calc((100vw - 1024px) / 2 - 40px), 240px);
+    z-index: 40;
+    pointer-events: none;
+    will-change: transform;
+    transform-origin: 0 0;
+  }
+  .travel-drone-tilt {
+    transform-origin: 50% 40%;
+  }
+  /* All flight motion (wander, banking, landing) comes from JS physics in index.astro */
+  .travel-drone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  html:not(.rm) .desk-hide {
+    display: none !important;
+  }
+}
+
+/* Reduced motion: no travelling drone; the static drones show instead */
+html.rm .travel-drone {
+  display: none !important;
+}
+
+
+/* Icon tile: gives each section object a home, matching the project-card image panels.
+   Objects sit inside a soft card instead of floating loose; only the drone flies. */
+.icon-tile {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  aspect-ratio: 1;
+  padding: 0.55rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+  background: linear-gradient(160deg, var(--color-card), var(--color-dune));
+  box-shadow: 0 10px 24px -14px rgba(33, 42, 56, 0.28);
+}
+@media (min-width: 768px) {
+  .icon-tile {
+    width: 5.75rem;
+    padding: 0.75rem;
+  }
+}
+.icon-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+.icon-tile:hover img,
+article:hover > .icon-tile img {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* On the experience line, the tile replaces the dot and sits centered on the line */
+.timeline-tile {
+  position: absolute;
+  top: 0;
+  width: 2.75rem;
+  padding: 0.35rem;
+  border-radius: 0.8rem;
+  left: calc(-2.5rem - 1.375rem);
+}
+@media (min-width: 768px) {
+  .timeline-tile {
+    width: 3.5rem;
+    padding: 0.45rem;
+    left: calc(-4rem - 1.75rem);
+  }
+}
+
+/* ---------- Background scenery ---------- */
+/* Slow sideways drift (uses the independent `translate` property, so it doesn't fight
+   GSAP's parallax transform on the same element) */
+.drift { animation: drift 38s ease-in-out infinite alternate; }
+.drift-slow { animation: drift 60s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { translate: -28px 0; }
+  to { translate: 28px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift, .drift-slow { animation: none; }
+}
+
+/* Landing site: ground patch fades out at its edges so it melts into the page */
+.ground-patch {
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, #000 52%, transparent 100%);
+}
+/* Touchdown box: the landed drone's exact footprint on the clearing (tune `top` to move the landing point) */
+.landing-spot {
+  position: absolute;
+  left: 24%;
+  width: 52%;
+  top: 50%;
+  aspect-ratio: 900 / 363;
+}
+/* Ground shadow under the touchdown point (JS fades it in as the drone descends) */
+.touch-shadow {
+  position: absolute;
+  left: 50%;
+  width: 44%;
+  /* the landed drone is ~38% of the zone's height tall, so its skids sit at ~88% */
+  top: 84%;
+  height: 9%;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(33, 42, 56, 0.34), rgba(33, 42, 56, 0.1) 65%, transparent);
+  filter: blur(1.5px);
+}

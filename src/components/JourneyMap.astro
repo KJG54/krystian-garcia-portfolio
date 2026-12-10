@@ -1,0 +1,133 @@
+---
+/**
+ * JourneyMap — where-am-I navigation, adapted to screen size:
+ *  ≥1280px  Altitude gauge on the left. A mini drone descends the gauge as you scroll
+ *           (sky at the top, landing pad at the bottom); section marks sit at their real
+ *           positions on the page and are clickable. Labels: always visible ≥1400px;
+ *           1280–1399px shows only the current one (all on hover) so nothing covers content.
+ *  <1280px  Top bar with section links; a thin progress line under it carries a tiny drone.
+ */
+const sections = [
+  { id: 'hero', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<!-- Desktop: altitude gauge -->
+<nav class="alt-gauge" aria-label="Section navigation">
+  <span class="alt-end alt-end-top" aria-hidden="true">Sky</span>
+  <div class="alt-rail">
+    <div class="alt-ticks" aria-hidden="true"></div>
+    <div class="alt-fill" aria-hidden="true"></div>
+    {sections.map((s, i) => (
+      <a href={`#${s.id}`} class="alt-mark" data-section={s.id} style={`top: ${(i / (sections.length - 1)) * 100}%`}>
+        <span class="alt-tick"></span>
+        <span class="alt-label">{s.label}</span>
+      </a>
+    ))}
+    <div class="alt-craft" aria-hidden="true">
+      <img src="/lowpoly/scout-drone.webp" alt="" width="900" height="363" decoding="async" />
+      <span class="alt-readout">ALT <b>1200</b></span>
+    </div>
+  </div>
+  <span class="alt-end alt-end-bottom" aria-hidden="true">LZ</span>
+</nav>
+
+<!-- Phones, tablets, narrow windows: top bar + drone progress line -->
+<nav class="top-nav fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-paper/85 backdrop-blur-md xl:hidden" aria-label="Section navigation">
+  <ul class="mx-auto flex max-w-3xl items-center justify-between px-3 py-2.5 text-[0.6rem] tracking-widest uppercase md:text-[0.7rem]">
+    {sections.map((s) => (
+      <li>
+        <a href={`#${s.id}`} data-section-mobile={s.id} class="mobile-link block px-1.5 py-1 text-haze transition-colors">
+          {s.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="nav-track" aria-hidden="true">
+    <div class="nav-fill"></div>
+    <img class="nav-drone" src="/lowpoly/scout-drone.webp" alt="" width="900" height="363" decoding="async" />
+  </div>
+</nav>
+
+<script>
+  const marks = document.querySelectorAll<HTMLElement>('.alt-mark');
+  const mobileLinks = document.querySelectorAll<HTMLElement>('[data-section-mobile]');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
+  const rail = document.querySelector<HTMLElement>('.alt-rail');
+  const fill = document.querySelector<HTMLElement>('.alt-fill');
+  const craft = document.querySelector<HTMLElement>('.alt-craft');
+  const craftImg = craft?.querySelector<HTMLElement>('img');
+  const readout = craft?.querySelector<HTMLElement>('b');
+  const navTrack = document.querySelector<HTMLElement>('.nav-track');
+  const navFill = document.querySelector<HTMLElement>('.nav-fill');
+  const navDrone = document.querySelector<HTMLElement>('.nav-drone');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Current section → highlight on both navs
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.id;
+        marks.forEach((m) => (m.dataset.active = String(m.dataset.section === id)));
+        mobileLinks.forEach((l) => {
+          const active = l.dataset.sectionMobile === id;
+          l.classList.toggle('text-ember', active);
+          l.classList.toggle('text-haze', !active);
+        });
+      }
+    },
+    { rootMargin: '-45% 0px -45% 0px' }
+  );
+  sections.forEach((s) => observer.observe(s));
+
+  // Place each section mark at its true position on the page, so the mini drone
+  // reaches a mark exactly when that section arrives
+  const placeMarks = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    marks.forEach((m) => {
+      const el = document.getElementById(m.dataset.section || '');
+      if (el) m.style.top = `${Math.min(1, el.offsetTop / max) * 100}%`;
+    });
+  };
+
+  // Progress loop: eased so the gauge glides, with a little banking from speed
+  let shown = 0;
+  let lastShown = 0;
+  let lean = 0;
+  const frame = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+    shown = reduced ? p : shown + (p - shown) * 0.18;
+    const speed = shown - lastShown;
+    lastShown = shown;
+    lean += (Math.max(-12, Math.min(12, speed * 900)) - lean) * 0.12;
+
+    if (rail && fill && craft && craftImg && readout && rail.offsetHeight) {
+      const h = rail.offsetHeight;
+      fill.style.transform = `scaleY(${shown})`;
+      craft.style.transform = `translate3d(0, ${(shown * h).toFixed(2)}px, 0)`;
+      craftImg.style.transform = `rotate(${lean.toFixed(2)}deg)`;
+      readout.textContent = String(Math.round(((1 - shown) * 1200) / 10) * 10).padStart(4, '0');
+    }
+    if (navTrack && navFill && navDrone && navTrack.offsetWidth) {
+      const w = navTrack.offsetWidth - navDrone.offsetWidth;
+      navFill.style.transform = `scaleX(${shown})`;
+      navDrone.style.transform = `translate3d(${(shown * w).toFixed(2)}px, 0, 0) rotate(${(lean * 0.6).toFixed(2)}deg)`;
+    }
+    requestAnimationFrame(frame);
+  };
+
+  placeMarks();
+  addEventListener('load', placeMarks);
+  addEventListener('resize', placeMarks);
+  document.fonts?.ready.then(placeMarks);
+  requestAnimationFrame(frame);
+</script>

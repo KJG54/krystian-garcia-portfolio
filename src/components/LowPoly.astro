@@ -1,0 +1,54 @@
+---
+/**
+ * LowPoly — a decorative, absolutely positioned image (clouds, balloons, birds, scenery).
+ * Gets scroll parallax (data-parallax, driven by GSAP in index.astro) and an idle
+ * float/sway animation from global.css.
+ *
+ * Images live in public/lowpoly/ as transparent WebP (see ASSETS.md for how they're made).
+ * Reference with a site-root path.
+ */
+interface Props {
+  /** Site-root path, e.g. '/lowpoly/scout-drone.webp' */
+  src: string;
+  /** Alt text — leave '' for decorative assets */
+  alt?: string;
+  /** Intrinsic pixel dimensions (prevents layout shift). Required. */
+  width: number | string;
+  height: number | string;
+  /** 'float' = gentle prop bob · 'sway' = stronger character idle · 'static' = grounded, no bob */
+  motion?: 'float' | 'sway' | 'static';
+  /** GSAP parallax speed, e.g. 0.3 (higher = moves faster than the page = feels closer) */
+  parallax?: number | string;
+  /** Only for above-the-fold assets; everything else lazy-loads by default */
+  eager?: boolean;
+  /** Seconds to offset the idle animation (negative starts mid-cycle — desyncs siblings) */
+  floatDelay?: number;
+  class?: string;
+}
+const {
+  src,
+  alt = '',
+  width,
+  height,
+  motion = 'float',
+  parallax,
+  eager = false,
+  floatDelay,
+  class: className = '',
+} = Astro.props;
+---
+
+<span
+  class:list={['fragment', motion === 'sway' && 'sway-strong', motion === 'static' && 'no-idle', className]}
+  data-parallax={parallax}
+>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    style={floatDelay !== undefined ? `animation-delay: ${floatDelay}s` : undefined}
+  />
+</span>

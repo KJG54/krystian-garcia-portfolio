@@ -1,0 +1,28 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# env & logs
+.env
+.env.*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# never publish: personal documents, backups, scratch
+Resumes/
+_backup-*/
+_unused/
+Claude outputs/
+
+# original art renders (~50MB, incl. a 30MB upscale) — kept locally, not in the repo
+.asset-src/
