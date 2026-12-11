@@ -70,40 +70,76 @@ const skillGroups = [
   { name: 'Business Systems', items: ['Oracle', 'SCALE (WMS)', 'Excel & Google Sheets', 'Access control & CCTV platforms'] },
 ];
 
-type Status = 'building' | 'shipped';
-const projects: { title: string; status: Status; statusLabel: string; blurb: string; stack: string[]; note: string; image: { src: string; w: number; h: number } }[] = [
+type Status = 'building' | 'usable' | 'shipped' | 'past';
+type Links = { code?: string; demo?: string; writeup?: string };
+const projects: { title: string; status: Status; statusLabel: string; blurb: string; stack: string[]; links: Links; note?: string; repo?: string; image?: { src: string; w: number; h: number } }[] = [
+  {
+    title: 'FORGE',
+    repo: 'KJG54/FORGE',
+    image: { src: '/lowpoly/forge-anvil.webp', w: 640, h: 501 },
+    status: 'usable',
+    statusLabel: 'Usable',
+    blurb:
+      'A Python command-line tool that keeps a record of AI-assisted work inside your own Git repo: what was asked for, what was approved, what checks ran, and what got accepted.',
+    stack: ['Python', 'CLI', 'pytest', 'Git'],
+    links: { code: 'https://github.com/KJG54/FORGE' },
+  },
+  {
+    title: 'Agentic Software Framework',
+    repo: 'KJG54/Agentic-Software-Framework',
+    image: { src: '/lowpoly/assembly-line.webp', w: 640, h: 477 },
+    status: 'usable',
+    statusLabel: 'Usable',
+    blurb:
+      'A Node.js command-line tool that takes an app idea through requirements, planning, build, test, review, and ship, and lets several AI agents work in one repo without colliding.',
+    stack: ['JavaScript', 'Node.js', 'CLI', 'Git'],
+    links: { code: 'https://github.com/KJG54/Agentic-Software-Framework' },
+  },
+  {
+    title: 'Toolbox',
+    repo: 'KJG54/Toolbox',
+    image: { src: '/lowpoly/toolbox-media.webp', w: 640, h: 627 },
+    status: 'usable',
+    statusLabel: 'Usable',
+    blurb:
+      'Command-line tools that let AI agents review video, images, audio, and 3D assets using models that run on my own computer instead of cloud services.',
+    stack: ['Python', 'Ollama', 'Whisper', 'Blender', 'FFmpeg'],
+    links: { code: 'https://github.com/KJG54/Toolbox' },
+  },
   {
     title: 'Alloy',
     image: { src: '/lowpoly/alloy-ingots.webp', w: 640, h: 493 },
     status: 'building',
-    statusLabel: 'In development · alpha',
+    statusLabel: 'Building · alpha',
     blurb:
       'A local-first build tracker for AI-assisted development. Alloy keeps a developer and their AI agents, including local models, on the same page by recording decisions, approvals, checks, and progress for every project.',
     stack: ['Python', 'CLI', 'AI agents', 'GitHub Actions'],
-    note: 'Private alpha · write-up coming',
+    links: {},
+    note: 'Private · write-up coming',
   },
   {
     title: 'Dungeon Crawler',
     image: { src: '/lowpoly/dungeon-door.webp', w: 640, h: 562 },
     status: 'building',
-    statusLabel: 'In development',
+    statusLabel: 'Building',
     blurb:
       'A third-person dungeon crawler I am building solo in Unreal Engine 5. Core enemy and floor systems are in place; current work is locking down combat structure and scope.',
     stack: ['Unreal Engine 5', 'Game design', 'Solo dev'],
-    note: 'Devlog coming',
+    links: {},
+    note: 'Private · write-up coming',
   },
   {
     title: 'Inventory Audit Automation',
     image: { src: '/lowpoly/clipboard-check.webp', w: 493, h: 640 },
-    status: 'shipped',
-    statusLabel: 'Shipped · used daily on the job',
+    status: 'past',
+    statusLabel: 'Built and used at DISH (2026)',
     blurb:
       'Google Apps Script tools that replaced manual audit tracking for a field-service inventory team, cutting 2–3 hours of admin work every week.',
     stack: ['Google Apps Script', 'Google Sheets', 'Process design'],
-    note: 'Built on the job at EchoStar / DISH · public demo with sample data coming',
+    links: {},
+    note: 'Private · write-up coming',
   },
-];
----
+];---
 
 <Base title="Krystian Garcia — IT, Software & Systems">
   <JourneyMap />
@@ -276,21 +312,25 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
     <div class="mx-auto max-w-5xl">
       <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">04 — Projects</p>
       <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">What I'm building.</h2>
-      <p class="reveal mt-4 max-w-xl text-haze" data-delay="2">Two active builds and one tool I built and used on the job. Full write-ups with screenshots and code land here as each one hits a milestone.</p>
+      <p class="reveal mt-4 max-w-xl text-haze" data-delay="2">Three tools you can clone and run today, two builds in progress, and one tool I built and used on the job. Write-ups with screenshots land here as each one hits a milestone.</p>
 
       <div class="mt-14 grid gap-6 md:grid-cols-3">
         {projects.map((p, i) => (
           <article class="reveal group flex flex-col rounded-xl border border-line bg-card p-7 transition-all hover:-translate-y-1 hover:border-ember/60 hover:shadow-[0_12px_30px_-12px_rgba(33,42,56,0.18)]" data-delay={i + 1}>
             <div class="-mx-7 -mt-7 mb-6 flex h-40 items-center justify-center rounded-t-xl border-b border-line bg-dune/60">
-              <img src={p.image.src} alt="" width={p.image.w} height={p.image.h} loading="lazy" decoding="async" class="h-28 w-auto transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105" />
+              {p.image ? (
+                <img src={p.image.src} alt="" width={p.image.w} height={p.image.h} loading="lazy" decoding="async" class="h-28 w-auto transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105" />
+              ) : (
+                <span class="rounded-md border border-line bg-paper/70 px-3 py-2 font-mono text-xs text-ink transition-transform duration-500 group-hover:-translate-y-1">{p.repo}</span>
+              )}
             </div>
             <span
               class:list={[
                 'inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
-                p.status === 'building' ? 'bg-ember/10 text-ember-dim' : 'bg-tide/10 text-tide',
+                p.status === 'building' ? 'bg-ember/10 text-ember-dim' : p.status === 'past' ? 'bg-line/60 text-haze' : 'bg-tide/10 text-tide',
               ]}
             >
-              <span class:list={['h-1.5 w-1.5 rounded-full', p.status === 'building' ? 'animate-pulse bg-ember' : 'bg-tide']}></span>
+              <span class:list={['h-1.5 w-1.5 rounded-full', p.status === 'building' ? 'animate-pulse bg-ember' : p.status === 'past' ? 'bg-haze' : 'bg-tide']}></span>
               {p.statusLabel}
             </span>
             <h3 class="mt-5 font-display text-xl font-semibold">{p.title}</h3>
@@ -300,7 +340,21 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
                 <li class="rounded border border-line bg-dune px-2 py-0.5 text-xs text-ink">{s}</li>
               ))}
             </ul>
-            <p class="mt-5 border-t border-line pt-4 text-xs text-haze">{p.note}</p>
+            {p.links.code || p.links.demo || p.links.writeup ? (
+              <div class="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+                {p.links.code && (
+                  <a href={p.links.code} target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-3 py-1.5 text-xs font-semibold transition hover:border-ember hover:text-ember">View code</a>
+                )}
+                {p.links.demo && (
+                  <a href={p.links.demo} target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-3 py-1.5 text-xs font-semibold transition hover:border-ember hover:text-ember">Live demo</a>
+                )}
+                {p.links.writeup && (
+                  <a href={p.links.writeup} class="rounded-md border border-line bg-paper/60 px-3 py-1.5 text-xs font-semibold transition hover:border-ember hover:text-ember">Read more</a>
+                )}
+              </div>
+            ) : (
+              <p class="mt-5 border-t border-line pt-4 text-xs text-haze">{p.note}</p>
+            )}
           </article>
         ))}
       </div>
