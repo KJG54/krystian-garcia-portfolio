@@ -8,7 +8,7 @@ import EmberField from '../components/EmberField.astro';
  * RESUME: drop a PDF into public/ and set its path here, e.g. '/Krystian-Garcia-Resume.pdf'.
  * While this is null, every resume button stays hidden.
  */
-const resumeUrl: string | null = null;
+const resumeUrl: string | null = '/Krystian_Garcia_Resume.pdf';
 
 const stats = [
   { value: '3.5 yrs', label: 'U.S. Army Military Police' },
@@ -20,12 +20,13 @@ const experience = [
   {
     role: 'Inventory Specialist',
     org: 'EchoStar / DISH',
-    period: 'Feb 2026 – Present',
+    period: 'Mar 2026 – Nov 2026',
     icon: { src: '/lowpoly/scanner-box.webp', w: 640, h: 462 },
     points: [
-      'Own serialized inventory for a field-service unit supporting 14 technicians and an 8-vehicle mobile fleet across hundreds of SKUs.',
-      'Built Google Apps Script automations that replaced manual audit tracking, eliminating 2–3 hours of admin work per week.',
-      'Keep systems of record in sync across Oracle, SCALE (WMS), Excel, and Google Sheets with daily reconciliation.',
+      'Ran serialized inventory for a field-service unit of 14 technicians and 8 service vans, covering hundreds of equipment SKUs.',
+      'Built Google Apps Script automations that replaced manual audit tracking, saving 2–3 hours of admin work per week.',
+      'Kept stock records in sync across Oracle, SCALE (WMS), Excel, and Google Sheets with daily counts and reconciliation.',
+      'Started as a Field Technician (Feb–Mar 2026), installing and servicing equipment in customers’ homes.',
     ],
   },
   {
@@ -34,9 +35,9 @@ const experience = [
     period: 'Jun 2023 – Apr 2025',
     icon: { src: '/lowpoly/cctv-camera.webp', w: 640, h: 492 },
     points: [
-      'Protected critical infrastructure across a data-center campus, monitoring CCTV, badge readers, and alarm panels.',
-      'Coordinated with IT and facilities teams to resolve security incidents in real time.',
-      'Trained and mentored new hires on SOPs, emergency protocols, and reporting standards.',
+      'Operated access control, CCTV, alarm, and incident management systems for enterprise data center facilities.',
+      'Coordinated with IT, facilities, and vendors on incidents and escalations affecting restricted areas.',
+      'Trained new officers on site procedures, escalation paths, and access control.',
     ],
   },
   {
@@ -45,26 +46,28 @@ const experience = [
     period: 'Mar 2019 – Oct 2022',
     icon: { src: '/lowpoly/mp-helmet.webp', w: 640, h: 593 },
     points: [
-      'Led and supervised 30+ soldiers in high-pressure environments, delegating tasks and driving goal attainment.',
-      'Managed accountability of $15M+ in weapons, vehicles, and tactical gear with 100% operational readiness.',
-      'Maintained digital records for 200+ service members with zero documentation errors.',
+      'Completed Military Police One Station Unit Training at Fort Leonard Wood.',
+      'Graduated U.S. Army Airborne School and earned the Parachutist Badge.',
+      'Signed for and kept accountability of issued equipment and sensitive items, including recurring sensitive-item inventories.',
+      'Worked within a structured chain of command under strict schedules, written procedures, and inspection standards.',
     ],
   },
 ];
 
 const education = [
-  { school: 'Western Governors University', detail: 'B.S. Computer Science · in progress' },
-  { school: 'Tech Elevator', detail: 'Full-Stack Java Bootcamp · 800+ hours · 2023' },
-  { school: 'University of Maryland Global Campus', detail: 'A.A. General Studies · 2021' },
+  { school: 'Western Governors University', detail: 'B.S. Computer Science · expected April 2027' },
+  { school: 'Tech Elevator', detail: 'Full-Stack Software Development Bootcamp (Java) · 800+ hours · 2023' },
+  { school: 'University of Maryland Global Campus', detail: 'Associate Degree, General Studies · 2021' },
+  { school: 'Linux Professional Institute', detail: 'Linux Essentials certificate · 2026' },
 ];
 
 const skillGroups = [
-  { name: 'Languages', items: ['Python', 'Java', 'JavaScript', 'SQL', 'HTML/CSS', 'Google Apps Script'] },
-  { name: 'Frameworks & Libraries', items: ['Spring Boot', 'Vue.js', 'pandas', 'NumPy', 'asyncio', 'JDBC'] },
-  { name: 'AI & Automation', items: ['AI coding agents (Claude Code, Codex)', 'Local LLMs', 'Prompt & spec design', 'GitHub Actions CI', 'Workflow automation'] },
-  { name: 'Data & Systems', items: ['PostgreSQL', 'Oracle', 'Excel (advanced)', 'REST APIs', 'E/R modeling'] },
-  { name: 'Tools & Platforms', items: ['Git / GitHub', 'Linux (Ubuntu)', 'Docker', 'Jupyter', 'Unreal Engine 5', 'JUnit'] },
-  { name: 'Practices', items: ['Agile', 'ITIL 4 Foundation', 'Test-driven checks', 'Documentation & SOPs'] },
+  { name: 'IT & Systems', items: ['Windows', 'Linux (Ubuntu, Mint, WSL)', 'PC builds & repair', 'Troubleshooting & end-user support', 'Ticketing & incident management'] },
+  { name: 'Networking', items: ['Home & small-office networks', 'Router & firewall setup', 'VPNs & remote access', 'Self-hosted services'] },
+  { name: 'Programming', items: ['Python', 'JavaScript', 'HTML/CSS', 'Google Apps Script', 'PowerShell & Bash'] },
+  { name: 'Familiar with', items: ['Java', 'SQL / PostgreSQL', 'Spring Boot', 'Vue.js', 'pandas', 'NumPy'] },
+  { name: 'AI & Dev Tools', items: ['Local LLMs (llama.cpp, Ollama, LM Studio)', 'Claude Code & Codex', 'ComfyUI', 'Git / GitHub', 'GitHub Actions', 'Docker'] },
+  { name: 'Business Systems', items: ['Oracle', 'SCALE (WMS)', 'Excel & Google Sheets', 'Access control & CCTV platforms'] },
 ];
 
 type Status = 'building' | 'shipped';
@@ -93,16 +96,16 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
     title: 'Inventory Audit Automation',
     image: { src: '/lowpoly/clipboard-check.webp', w: 493, h: 640 },
     status: 'shipped',
-    statusLabel: 'Shipped · in daily use',
+    statusLabel: 'Shipped · used daily on the job',
     blurb:
       'Google Apps Script tools that replaced manual audit tracking for a field-service inventory team, cutting 2–3 hours of admin work every week.',
     stack: ['Google Apps Script', 'Google Sheets', 'Process design'],
-    note: 'Built on the job at EchoStar / DISH',
+    note: 'Built on the job at EchoStar / DISH · public demo with sample data coming',
   },
 ];
 ---
 
-<Base title="Krystian Garcia — Software Developer">
+<Base title="Krystian Garcia — IT, Software & Systems">
   <JourneyMap />
 
   <!-- Desktop only: one scout drone that flies down the page and lands at Contact -->
@@ -134,18 +137,18 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
     <LowPoly src="/lowpoly/scout-drone.webp" alt="" width={900} height={363} motion="sway" parallax="0.35" eager class="desk-hide right-[5%] top-[11%] w-40 md:right-[8%] md:w-64" />
 
     <div class="relative z-10 max-w-4xl text-center">
-      <p class="reveal mb-5 font-display text-xs tracking-[0.25em] text-ember uppercase sm:text-xs md:text-sm md:tracking-[0.3em]">Software Developer<span class="hidden sm:inline"> · Automation · AI Tooling</span></p>
+      <p class="reveal mb-5 font-display text-xs tracking-[0.25em] text-ember uppercase sm:text-xs md:text-sm md:tracking-[0.3em]">IT Support<span class="hidden sm:inline"> · Software · Systems</span></p>
       <h1 class="reveal font-display text-5xl leading-[1.05] font-bold md:text-8xl" data-delay="1">
         Krystian Garcia
       </h1>
       <p class="reveal mx-auto mt-6 max-w-2xl text-lg text-haze md:text-xl" data-delay="2">
-        I build software that takes manual work off people's plates, from inventory automations my team uses every day to local-first tools for AI-assisted development. Army veteran and Computer Science student at WGU.
+        Army veteran and Computer Science student at WGU with experience across IT support, data center operations, inventory systems, Python and JavaScript development, and configuring local AI models and harnesses on my own hardware.
       </p>
       <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" data-delay="3">
         <a href="#projects" class="rounded-md bg-ember px-6 py-3 font-display font-semibold text-paper transition hover:bg-ember-dim">See my work</a>
         <a href="#contact" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold text-ink transition hover:border-ember hover:text-ember">Get in touch</a>
         {resumeUrl && (
-          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold text-ink transition hover:border-ember hover:text-ember">Résumé (PDF)</a>
+          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold text-ink transition hover:border-ember hover:text-ember">Resume (PDF)</a>
         )}
       </div>
     </div>
@@ -165,13 +168,13 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
       </div>
       <div class="reveal mt-8 space-y-5 text-lg leading-relaxed text-haze" data-delay="2">
         <p>
-          I write software for the problems I see firsthand. At EchoStar / DISH I run serialized inventory for a field-service team of 14 technicians and an 8-vehicle fleet, and I built the Google Apps Script automations that replaced our manual audit tracking.
+          Most recently I ran serialized inventory at EchoStar / DISH for a field-service team of 14 technicians and 8 service vans, and built the Google Apps Script automations that replaced our manual audit tracking.
         </p>
         <p>
-          Before that, I served as Military Police in the U.S. Army and then secured an enterprise data center. Both are places where accuracy gets audited and a sloppy process has real cost. I bring that same standard to code: clear records, tested changes, nothing left to guesswork.
+          Before that, I served as a Military Police soldier in the U.S. Army, then worked security at enterprise data centers, where I ran the access control and camera systems and worked with IT when something broke. Both jobs ran on careful records and regular audits, and I bring that same habit to technical work.
         </p>
         <p>
-          Now I'm earning a B.S. in Computer Science at WGU and building my own tools, including a local-first tracker for AI coding agents and a game in Unreal Engine 5.
+          Now I'm finishing a B.S. in Computer Science at WGU. At home I run Linux, build PCs, manage my own network, and host AI models on my own hardware. I'm also building a local-first tracker for AI coding agents and a game in Unreal Engine 5.
         </p>
       </div>
 
@@ -276,7 +279,7 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
     <div class="mx-auto max-w-5xl">
       <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">04 — Projects</p>
       <h2 class="reveal mt-3 font-display text-3xl font-bold md:text-5xl" data-delay="1">What I'm building.</h2>
-      <p class="reveal mt-4 max-w-xl text-haze" data-delay="2">Two active builds and one tool already in production. Full write-ups with screenshots and code land here as each one hits a milestone.</p>
+      <p class="reveal mt-4 max-w-xl text-haze" data-delay="2">Two active builds and one tool I built and used on the job. Full write-ups with screenshots and code land here as each one hits a milestone.</p>
 
       <div class="mt-14 grid gap-6 md:grid-cols-3">
         {projects.map((p, i) => (
@@ -313,16 +316,16 @@ const projects: { title: string; status: Status; statusLabel: string; blurb: str
 
     <div class="relative z-10 mx-auto max-w-2xl text-center">
       <p class="reveal font-display text-sm tracking-[0.3em] text-ember uppercase">05 — Contact</p>
-      <h2 class="reveal mt-3 font-display text-4xl font-bold md:text-6xl" data-delay="1">Let's build something.</h2>
+      <h2 class="reveal mt-3 font-display text-4xl font-bold md:text-6xl" data-delay="1">Let's talk.</h2>
       <p class="reveal mx-auto mt-6 max-w-md text-lg text-haze" data-delay="2">
-        I'm looking for software development roles, especially in automation, internal tools, and AI tooling. The fastest way to reach me is email.
+        I'm looking for entry-level roles in IT support, systems, or software, starting May 2027. I'm relocating to North Carolina and open to remote work. The fastest way to reach me is email.
       </p>
       <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" data-delay="3">
         <a href="mailto:Krystian.Garcia@gmail.com" class="rounded-md bg-ember px-6 py-3 font-display font-semibold text-paper transition hover:bg-ember-dim">Krystian.Garcia@gmail.com</a>
         <a href="https://github.com/KJG54" target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">GitHub</a>
         <a href="https://linkedin.com/in/krystian-garcia" target="_blank" rel="noopener noreferrer" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">LinkedIn</a>
         {resumeUrl && (
-          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">Résumé</a>
+          <a href={resumeUrl} target="_blank" rel="noopener" class="rounded-md border border-line bg-paper/60 px-6 py-3 font-display font-semibold transition hover:border-ember hover:text-ember">Resume</a>
         )}
       </div>
     </div>
