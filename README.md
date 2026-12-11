@@ -1,5 +1,7 @@
 # Krystian Garcia — Portfolio
 
+**Live:** https://krystian-garcia-portfolio.vercel.app
+
 Personal portfolio site: a single page that tells the story as a descent from sky to ground. A low-poly scout drone flies down the page with the reader and lands at the contact section, while an altitude gauge tracks where you are.
 
 **Stack:** [Astro](https://astro.build) · [Tailwind CSS v4](https://tailwindcss.com) · [GSAP](https://gsap.com) (ScrollTrigger, MotionPath) · [Lenis](https://lenis.darkroom.engineering) smooth scrolling
