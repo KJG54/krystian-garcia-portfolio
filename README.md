@@ -1,17 +1,16 @@
-# Krystian Garcia — Portfolio
+# Krystian Garcia Portfolio
 
 **Live:** https://krystian-garcia-portfolio.vercel.app
 
 Hello Everyone! This is my personal portfolio that highlights some of my projects and helps me showcase my skills. 
 
-**Stack:** [Astro](https://astro.build) · [Tailwind CSS v4](https://tailwindcss.com) · [GSAP](https://gsap.com) (ScrollTrigger, MotionPath) · [Lenis](https://lenis.darkroom.engineering) smooth scrolling
+**Stack:** [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.com), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering)
 
 ## Highlights
 
 - **Physics-driven drone flight (desktop ≥1280px).** A scroll-scrubbed GSAP timeline moves an invisible *target* along curved MotionPath arcs; every frame a damped spring pulls the drone toward it. On top of that: a non-repeating hover wander, an airflow nudge from scroll velocity, banking from real horizontal speed, soft screen-edge walls, and an over-damped spring on final approach so it settles onto the landing spot without overshooting.
 - **Altitude gauge navigation.** Section marks are placed at each section's true scroll position, so the mini drone reaches a mark exactly when that section arrives. Labels adapt to the available gutter width so they never cover content.
 - **Responsive by design.** Full flight + gauge on wide screens; a top bar with a drone riding the progress line on phones, tablets and narrow windows.
-- **Accessible motion.** `prefers-reduced-motion` disables smooth scrolling, parallax and flight; static drones are shown instead.
 - **Layered scenery.** Clouds and balloons, birds, a mountain horizon, rolling hills and a landing clearing, each faded into the page and moving at its own parallax depth. Responsive `srcset` serves 1600px or 3200px hills depending on screen size and pixel density.
 
 ## Art pipeline
